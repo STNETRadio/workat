@@ -4,6 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>STNET ID Staff Portal</title>
+  <meta name="theme-color" content="#0a0a0c" />
+  
+  <!-- Web App / PWA Support -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="STNET ID" />
+  <link rel="apple-touch-icon" href="/img/STNETIDApp_180.png" />
+  <link rel="icon" href="/img/STNETIDApp_32.png" type="image/png" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1615,6 +1624,7 @@
   </div>
 
   <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <script src="/JavaScript/pwa.js"></script>
   <script>
     const AUTH0_DOMAIN = "auth.stnetradio.com";
     const AUTH0_CLIENT_ID = "U4t6BLF2INrgwJbNTRXMpYitLD1SjTCW";

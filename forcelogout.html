@@ -5,8 +5,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Force Logout | STNET ID</title>
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0a0a0c" />
+    
+    <!-- Web App / PWA Support -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="STNET ID" />
+    <link rel="apple-touch-icon" href="/img/STNETIDApp_180.png" />
+    <link rel="icon" href="/img/STNETIDApp_32.png" type="image/png" />
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="icon" href="/img/fav.ico" type="image/x-icon" />
@@ -351,6 +358,7 @@
             return new Promise(res => setTimeout(res, ms));
         }
     </script>
+    <script src="/JavaScript/pwa.js"></script>
 </body>
 
 </html>
