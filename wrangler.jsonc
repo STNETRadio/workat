@@ -1,0 +1,28 @@
+{
+  // Workat: Cloudflare Worker (API) + static assets (./public).
+  // The repository root index.html is only a maintenance placeholder and is not deployed.
+  "name": "workat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "workat.stnetradio.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "workat", "database_id": "REPLACE_WITH_D1_DATABASE_ID", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "AUTH0_DOMAIN": "auth.stnetradio.com",
+    "AUTH0_CLIENT_ID": "U4t6BLF2INrgwJbNTRXMpYitLD1SjTCW",
+    "SUPER_ADMIN_EMAIL": "admin@stnetradio.com",
+    "ALLOWED_ORIGINS": "https://stnetradio.com,https://www.stnetradio.com",
+    "TEMPLATE_ORIGIN": "https://stnetradio.com",
+    "PUBLIC_BASE_URL": "https://workat.stnetradio.com"
+  }
+  // Secrets (set with `wrangler secret put <NAME>`):
+  //   AUTH0_MGMT_CLIENT_ID / AUTH0_MGMT_CLIENT_SECRET  - Auth0 M2M app with users + authentication-methods scopes
+  //   RESEND_API_KEY                                    - transactional email provider
+}
