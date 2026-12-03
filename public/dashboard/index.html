@@ -7,51 +7,143 @@
 <meta name="theme-color" content="#0a0a0c" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/img/STNETIDApp_32.png" type="image/png" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" />
+<link rel="apple-touch-icon" href="/img/STNETIDApp_180.png" />
+<link rel="stylesheet" href="/CSS/vendor/fontawesome/all.min.css" />
+<link rel="stylesheet" href="/CSS/fonts.css" />
 <style>
-:root{--red:#e8000f;--bg:#0a0a0c;--s1:#111116;--s2:#18181f;--s3:#1e1e28;--bd:rgba(255,255,255,.08);--tx:#f0f0f5;--tx2:#9090a0;--tx3:#55556a;--ok:#22c55e;--warn:#f59e0b;--mono:'IBM Plex Mono',monospace;--r:12px}
+@font-face{font-family:'Chillax-Variable';src:url('/fonts/Chillax-Variable.woff2') format('woff2'),url('/fonts/Chillax-Variable.woff') format('woff'),url('/fonts/Chillax-Variable.ttf') format('truetype')}
+:root{--red:#e8000f;--red-glow:rgba(232,0,15,.18);--bg:#0a0a0c;--s1:#111116;--s2:#18181f;--s3:#1e1e28;--bd:rgba(255,255,255,.08);--bd-h:rgba(232,0,15,.35);--tx:#f0f0f5;--tx2:#9a9aaa;--tx3:#6a6a7e;--ok:#22c55e;--warn:#f59e0b;--info:#3b82f6;--bad:#f87171;--mono:'IBM Plex Mono',monospace;--chillax:'Chillax-Variable',sans-serif;--r:12px;--top:60px;--side:244px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:Inter,'IBM Plex Sans Thai',sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font-family:Inter,'IBM Plex Sans Thai',sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 24px;background:rgba(10,10,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.top .brand{font-weight:700;color:var(--red);text-decoration:none}.top .crumb{color:var(--tx2);font-size:.9rem}.top .sp{flex:1}
-.top .who{font-size:.8rem;color:var(--tx2);font-family:var(--mono)}
-.layout{display:grid;grid-template-columns:230px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100dvh - 56px)}
-.side{padding:24px 16px;border-right:1px solid var(--bd)}
-.side button{display:flex;width:100%;gap:10px;align-items:center;padding:10px 12px;margin-bottom:4px;background:none;border:0;border-radius:10px;color:var(--tx2);font:inherit;font-size:.92rem;cursor:pointer;text-align:left}
-.side button:hover{background:var(--s2);color:var(--tx)}.side button.on{background:var(--s3);color:var(--tx)}.side i{width:16px;text-align:center;color:var(--red)}
-.main{padding:32px 28px 80px;min-width:0}
-h1{font-size:1.5rem;margin-bottom:6px}.sub{color:var(--tx2);margin-bottom:24px;font-size:.92rem}
-.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:18px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* ── Top bar: same as the portal home page ── */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);background:rgba(10,10,12,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 28px;z-index:1000}
+.topbar-brand{font-family:var(--chillax);font-size:1.15rem;font-weight:700;color:var(--tx);text-decoration:none;letter-spacing:-.01em;flex-shrink:0}
+.topbar-divider{width:1px;height:22px;background:var(--bd);margin:0 20px}
+.topbar-nav{display:flex;gap:2px;list-style:none;flex:1}
+.topbar-nav a{color:var(--tx2);text-decoration:none;font-size:.83rem;font-weight:500;padding:6px 12px;border-radius:8px;transition:color .2s,background .2s}
+.topbar-nav a:hover{color:var(--tx);background:rgba(255,255,255,.05)}.topbar-nav a.active{color:var(--tx)}
+.topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.profile-wrap{position:relative}
+.profile-trigger{display:flex;align-items:center;gap:9px;background:var(--s2);border:1px solid var(--bd);border-radius:30px;padding:5px 14px 5px 5px;cursor:pointer;color:var(--tx);font:inherit;transition:border-color .2s,background .2s}
+.profile-trigger:hover{border-color:var(--bd-h);background:var(--s3)}
+.profile-trigger img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.profile-trigger span{font-size:.82rem;font-weight:500;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-trigger i{font-size:.68rem;color:var(--tx3)}
+.profile-dropdown{position:absolute;top:calc(100% + 12px);right:0;width:230px;background:var(--s1);border:1px solid var(--bd);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .22s cubic-bezier(.4,0,.2,1);overflow:hidden;z-index:2000}
+.profile-dropdown.open{opacity:1;visibility:visible;transform:none}
+.pd-header{padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--s2)}
+.pd-name{font-weight:600;font-size:.88rem;display:block;margin-bottom:3px}
+.pd-email{font-size:.75rem;color:var(--tx3);font-family:var(--mono);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 16px;background:none;border:0;color:var(--tx2);font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer;text-align:left}
+.pd-item:hover{background:var(--s2);color:var(--tx)}.pd-item.red{color:var(--bad)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--tx2);border-radius:2px}
+.mobile-nav{display:none;position:fixed;inset:0;top:var(--top);background:rgba(10,10,12,.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;padding:20px 28px}
+.mobile-nav.open{display:flex}.mobile-nav a{padding:14px 0;color:var(--tx2);font-weight:500;text-decoration:none;border-bottom:1px solid var(--bd)}
+
+/* ── Layout ── */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1280px;margin:0 auto;padding-top:var(--top);min-height:100dvh}
+.side{position:sticky;top:var(--top);align-self:start;height:calc(100dvh - var(--top));overflow-y:auto;padding:24px 14px;border-right:1px solid var(--bd)}
+.side h4{font-family:var(--mono);font-size:.68rem;font-weight:500;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;padding:0 12px;margin:18px 0 8px}.side h4:first-child{margin-top:0}
+.side button{display:flex;width:100%;gap:12px;align-items:center;padding:9px 12px;margin-bottom:2px;background:none;border:0;border-radius:10px;color:var(--tx2);font:inherit;font-size:.9rem;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.side button:hover{background:var(--s2);color:var(--tx)}
+.side button.on{background:var(--s3);color:var(--tx);box-shadow:inset 3px 0 0 var(--red)}
+.side i{width:16px;text-align:center;color:var(--tx3)}.side button.on i{color:var(--red)}
+.pills{display:none}
+.main{padding:36px 36px 96px;min-width:0}
+.page-head{margin-bottom:26px}
+.crumb{font-family:var(--mono);font-size:.72rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+h1{font-family:var(--chillax);font-size:1.7rem;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.sub{color:var(--tx2);font-size:.92rem;max-width:62ch}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:22px;margin-bottom:18px;overflow-x:auto}
 .card h3{font-size:1rem;margin-bottom:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:.75rem;color:var(--tx2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
-input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:inherit;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:22px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);text-decoration:none;text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.tile:hover{border-color:var(--bd-h);background:var(--s2);transform:translateY(-2px)}
+.tile i{color:var(--red);font-size:1.1rem;margin-bottom:6px}.tile b{font-weight:600}.tile span{color:var(--tx2);font-size:.82rem}
+label{display:block;font-size:.72rem;color:var(--tx2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:inherit;font-size:.93rem;transition:border-color .15s}
 textarea{min-height:90px;resize:vertical}textarea.big{min-height:300px;font-family:var(--mono);font-size:.85rem}
-input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(232,0,15,.5)}
-.f{margin-bottom:14px}.chk{display:inline-flex;align-items:center;gap:8px;margin-right:18px;font-size:.9rem;color:var(--tx);text-transform:none;letter-spacing:0;font-family:inherit}.chk input{width:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:inherit;font-size:.9rem;cursor:pointer}
-.btn.red{background:var(--red);border-color:var(--red)}.btn.sm{padding:6px 10px;font-size:.8rem}.btn.danger{color:#f87171}.btn:disabled{opacity:.5;cursor:default}
-table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--tx3);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
-.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--s3);font-size:.75rem;margin:0 4px 4px 0}.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
-.msg{margin:12px 0;font-size:.88rem;font-family:var(--mono)}.msg.ok{color:var(--ok)}.msg.err{color:#f87171}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--tx2)}code{font-family:var(--mono);font-size:.85em;background:var(--s3);padding:2px 6px;border-radius:6px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(232,0,15,.6);box-shadow:0 0 0 3px var(--red-glow)}
+.f{margin-bottom:14px}.hint{font-size:.8rem;color:var(--tx3);margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:8px;margin-right:18px;font-size:.9rem;color:var(--tx);text-transform:none;letter-spacing:0;font-family:inherit;cursor:pointer}.chk input{width:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--s3)}.btn.red{background:var(--red);border-color:var(--red);font-weight:500}.btn.red:hover{background:#ff1a2a}
+.btn.sm{padding:6px 10px;font-size:.8rem}.btn.danger{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--bd);vertical-align:top}tr:last-child td{border-bottom:0}
+th{color:var(--tx3);font-weight:500;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);white-space:nowrap}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--s3);font-size:.74rem;margin:0 4px 4px 0;color:var(--tx2)}
+.tag.ok{color:var(--ok);background:rgba(34,197,94,.1)}.tag.warn{color:var(--warn);background:rgba(245,158,11,.1)}.tag.info{color:var(--info);background:rgba(59,130,246,.1)}.tag.bad{color:var(--bad);background:rgba(248,113,113,.1)}
+.msg{margin:12px 0;font-size:.88rem;font-family:var(--mono)}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--tx2)}
+code{font-family:var(--mono);font-size:.85em;background:var(--s3);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.empty{text-align:center;padding:36px 12px;color:var(--tx2)}.empty i{display:block;font-size:1.6rem;color:var(--tx3);margin-bottom:10px}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}@keyframes sk{to{background-position:-200% 0}}
+.preview{margin-top:6px;padding:14px 16px;border-radius:12px;border:1px solid var(--bd);border-left:4px solid var(--info);background:rgba(59,130,246,.07);font-size:.9rem}
+.preview.warning{border-left-color:var(--warn);background:rgba(245,158,11,.08)}.preview.critical{border-left-color:var(--red);background:rgba(232,0,15,.08)}
+.preview strong{display:block}.preview span{color:var(--tx2)}
+.notice-warn{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--warn);font-size:.85rem}
+details summary{cursor:pointer;padding:6px 0}
 .gate{max-width:480px;margin:18vh auto;text-align:center;padding:0 24px}.gate p{color:var(--tx2);margin:10px 0 20px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:3000;padding:12px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--bd);box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:.88rem;display:flex;gap:10px;align-items:center;animation:tin .25s ease}
+.toast.ok i{color:var(--ok)}.toast.err i{color:var(--bad)}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
 .hide{display:none!important}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:10px}.side button{width:auto;white-space:nowrap}.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .topbar{padding:0 16px}.topbar-divider,.topbar-nav,.profile-trigger span{display:none}.hamburger{display:flex}
+  .layout{grid-template-columns:minmax(0,1fr)}.side{display:none}
+  .pills{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--bd);position:sticky;top:var(--top);background:rgba(10,10,12,.92);backdrop-filter:blur(12px);z-index:5;scrollbar-width:none}
+  .pills button{flex:none;display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--s1);color:var(--tx2);font:inherit;font-size:.84rem;cursor:pointer;white-space:nowrap}
+  .pills button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .main{padding:24px 16px 80px}.grid2{grid-template-columns:1fr}h1{font-size:1.45rem}.card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="gate" class="gate"><p>Loading…</p></div>
+<div id="gate" class="gate"><div class="skel"></div><div class="skel" style="width:60%;margin:0 auto"></div></div>
 
 <div id="app" class="hide">
-  <header class="top">
-    <a href="/" class="brand">STNET Radio</a><span class="crumb">Staff Portal / Dashboard</span><span class="sp"></span>
-    <span class="who" id="who"></span><a class="btn sm" href="/">Back to Portal</a>
+  <header class="topbar">
+    <a href="/" class="topbar-brand">STNET Radio</a>
+    <div class="topbar-divider"></div>
+    <nav aria-label="Portal">
+      <ul class="topbar-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="https://email.stnetradio.com" target="_blank" rel="noopener">Email</a></li>
+        <li><a href="/email">Dispatch</a></li>
+        <li><a href="/dashboard/" class="active" aria-current="page">Dashboard</a></li>
+        <li><a href="https://calendar.stnetradio.com" target="_blank" rel="noopener">Calendar</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      <div class="profile-wrap">
+        <button class="profile-trigger" id="profile-btn" aria-haspopup="true" aria-expanded="false">
+          <img id="nav-pic" src="https://cdn.auth0.com/avatars/st.png" alt="" />
+          <span id="who">STNET ID</span><i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown">
+          <div class="pd-header"><span class="pd-name" id="dd-name">Team Member</span><span class="pd-email" id="dd-email">—</span></div>
+          <a href="/profile.html" class="pd-item"><i class="fa-regular fa-id-badge"></i> My Profile</a>
+          <a href="/" class="pd-item"><i class="fa-solid fa-arrow-left"></i> Back to Portal</a>
+          <button class="pd-item red" id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span></button>
+    </div>
   </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Portal">
+    <a href="/">Home</a><a href="https://email.stnetradio.com" target="_blank" rel="noopener">Email</a><a href="/email">Dispatch</a><a href="/dashboard/">Dashboard</a><a href="https://calendar.stnetradio.com" target="_blank" rel="noopener">Calendar</a>
+  </nav>
+  <div class="pills" id="pills" role="tablist"></div>
   <div class="layout">
-    <nav class="side" id="side"></nav>
+    <nav class="side" id="side" aria-label="Dashboard sections"></nav>
     <main class="main" id="main"></main>
   </div>
 </div>
@@ -82,31 +174,43 @@ const has = (...r) => me.isSuper || r.some(x => me.roles.includes(x));
 const $main = () => document.getElementById('main');
 function msg(box, text, ok) { box.textContent = text; box.className = 'msg ' + (ok ? 'ok' : 'err'); }
 function field(label, input) { return h('div', { class: 'f' }, h('label', {}, label), input); }
+function empty(icon, text) { return h('div', { class: 'empty' }, h('i', { class: 'fa-solid ' + icon }), text); }
+function toast(text, ok = true) {
+  const t = h('div', { class: 'toast ' + (ok ? 'ok' : 'err'), role: 'status' }, h('i', { class: 'fa-solid ' + (ok ? 'fa-circle-check' : 'fa-circle-exclamation') }), text);
+  document.body.append(t); setTimeout(() => t.remove(), 3500);
+}
+function head(title, sub, crumb) { return h('div', { class: 'page-head' }, crumb ? h('div', { class: 'crumb' }, crumb) : null, h('h1', {}, title), sub ? h('p', { class: 'sub' }, sub) : null); }
 
 // ---- sections ----
 const SECTIONS = [
-  { id: 'overview', icon: 'fa-house', label: 'Overview', show: () => true, render: overview },
-  { id: 'website', icon: 'fa-globe', label: 'Main website', show: () => has('web'), render: () => notices('site', 'Main website', 'Banners and notices shown on stnetradio.com (EN / TH).') },
-  { id: 'support', icon: 'fa-life-ring', label: 'Support', show: () => has('support'), render: () => notices('support', 'Support (Help Center)', 'Notices shown at the top of the Help Center and on its Announcements page.') },
-  { id: 'blog', icon: 'fa-pen-nib', label: 'Blog', show: () => has('blog'), render: blogList },
-  { id: 'interviews', icon: 'fa-calendar-check', label: 'Interviews', show: () => has('hr'), render: interviews },
-  { id: 'podcaster', icon: 'fa-microphone', label: 'Podcaster applications', show: () => has('hr', 'web'), render: podcaster },
-  { id: 'roles', icon: 'fa-user-shield', label: 'Roles', show: () => me.isSuper, render: roles },
+  { id: 'overview', group: 'General', icon: 'fa-house', label: 'Overview', show: () => true, render: overview },
+  { id: 'website', group: 'Content', icon: 'fa-globe', label: 'Main website', show: () => has('web'), render: () => notices('site', 'Main website', 'Banners and notices shown on stnetradio.com (EN / TH).') },
+  { id: 'support', group: 'Content', icon: 'fa-life-ring', label: 'Support', show: () => has('support'), render: () => notices('support', 'Support (Help Center)', 'Notices shown at the top of the Help Center and on its Announcements page.') },
+  { id: 'blog', group: 'Content', icon: 'fa-pen-nib', label: 'Blog', show: () => has('blog'), render: blogList },
+  { id: 'interviews', group: 'People', icon: 'fa-calendar-check', label: 'Interviews', show: () => has('hr'), render: interviews },
+  { id: 'podcaster', group: 'People', icon: 'fa-microphone', label: 'Podcaster applications', show: () => has('hr', 'web'), render: podcaster },
+  { id: 'roles', group: 'Admin', icon: 'fa-user-shield', label: 'Roles', show: () => me.isSuper, render: roles },
 ];
 function go(id) {
   const s = SECTIONS.find(x => x.id === id && x.show()) || SECTIONS[0];
   history.replaceState(null, '', '#' + s.id);
-  document.querySelectorAll('#side button').forEach(b => b.classList.toggle('on', b.dataset.id === s.id));
-  $main().replaceChildren(h('p', { class: 'muted' }, 'Loading…'));
-  s.render().catch(e => $main().replaceChildren(h('p', { class: 'msg err' }, e.message)));
+  document.querySelectorAll('#side button, #pills button').forEach(b => { const on = b.dataset.id === s.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const pill = document.querySelector('#pills button.on'); if (pill) pill.scrollIntoView({ inline: 'center', block: 'nearest' });
+  document.title = s.label + ' | Dashboard | STNET ID Staff Portal';
+  $main().replaceChildren(h('div', { class: 'skel', style: 'width:40%;height:26px' }), h('div', { class: 'skel', style: 'width:70%' }), h('div', { class: 'skel' }), h('div', { class: 'skel', style: 'width:85%' }));
+  scrollTo({ top: 0 });
+  s.render().catch(e => $main().replaceChildren(head(s.label), h('p', { class: 'msg err' }, e.message)));
 }
 
 async function overview() {
+  const tiles = SECTIONS.filter(x => x.id !== 'overview' && x.show());
+  const desc = { website: 'Banners and notices on stnetradio.com', support: 'Help Center notices and announcements', blog: 'Write and publish posts (EN / TH)', interviews: 'Booking links and availability', podcaster: 'Review submitted applications', roles: 'Who can manage what' };
   $main().replaceChildren(
-    h('h1', {}, 'Welcome, ' + (me.name || me.email)), h('p', { class: 'sub' }, me.email),
+    head('Welcome, ' + (me.name || me.email), 'Pick what you want to manage. You only see the areas your roles allow.', 'Dashboard / Overview'),
+    h('div', { class: 'cards' }, tiles.map(t => h('button', { class: 'tile', onclick: () => go(t.id) }, h('i', { class: 'fa-solid ' + t.icon }), h('b', {}, t.label), h('span', {}, desc[t.id] || '')))),
     h('div', { class: 'card' }, h('h3', {}, 'Your access'),
       me.roles.length ? me.roles.map(r => h('div', { class: 'f' }, h('span', { class: 'tag ok' }, r), ' ', h('span', { class: 'muted' }, me.roleLabels[r] || r))) : h('p', { class: 'muted' }, 'No roles yet.'),
-      me.isSuper ? h('p', { class: 'muted' }, 'You are the administrator: you hold every role and are the only person who can assign roles.') : h('p', { class: 'muted' }, 'Roles are assigned by admin@stnetradio.com.')));
+      me.isSuper ? h('p', { class: 'hint' }, 'You are the administrator: you hold every role and are the only person who can assign roles.') : h('p', { class: 'hint' }, 'Roles are assigned by admin@stnetradio.com.')));
 }
 
 // ---- notices (website + support) ----
@@ -121,8 +225,8 @@ async function notices(scope, title, sub) {
         h('td', {}, h('span', { class: 'tag' }, n.scope), n.pinned ? h('span', { class: 'tag warn' }, 'banner') : null, h('span', { class: 'tag' }, n.level)),
         h('td', {}, h('span', { class: 'tag ' + (n.active ? 'ok' : '') }, n.active ? 'live' : 'hidden')),
         h('td', {}, h('button', { class: 'btn sm', onclick: () => edit(n) }, 'Edit'), ' ',
-          h('button', { class: 'btn sm danger', onclick: async () => { if (!confirm('Delete this notice?')) return; try { await api('/api/admin/notices/' + n.id, 'DELETE'); mine.splice(mine.indexOf(n), 1); render(); } catch (e) { alert(e.message); } } }, 'Delete')))))),
-      mine.length ? null : h('p', { class: 'muted' }, 'No notices yet.'));
+          h('button', { class: 'btn sm danger', onclick: async () => { if (!confirm('Delete this notice?')) return; try { await api('/api/admin/notices/' + n.id, 'DELETE'); mine.splice(mine.indexOf(n), 1); render(); } catch (e) { toast(e.message, false); } } }, 'Delete')))))),
+      mine.length ? null : empty('fa-bell-slash', 'No notices yet. Create one with “New notice”.'));
   };
   const form = h('div', { class: 'card hide' });
   function edit(n) {
@@ -135,11 +239,21 @@ async function notices(scope, title, sub) {
       pinned: h('input', { type: 'checkbox', checked: !!n.pinned }), active: h('input', { type: 'checkbox', checked: !!n.active }),
     };
     const out = h('div', { class: 'msg' });
+    const warn = h('div', { class: 'notice-warn hide' }, 'This notice is for the main website but is not pinned, so it will not be visible anywhere. Tick “Pin as banner on page”.');
+    const prev = h('div', { class: 'preview' });
+    const refresh = () => {
+      prev.className = 'preview ' + f.level.value;
+      prev.replaceChildren(h('strong', {}, f.te.value || f.tt.value || 'Title'), h('span', {}, f.be.value || f.bt.value || 'Message'));
+      warn.classList.toggle('hide', !(f.scope.value !== 'support' && !f.pinned.checked));
+    };
+    Object.values(f).forEach(el => { el.addEventListener('input', refresh); el.addEventListener('change', refresh); }); refresh();
     form.className = 'card'; form.replaceChildren(h('h3', {}, n.id ? 'Edit notice' : 'New notice'),
       h('div', { class: 'grid2' }, field('Show on', f.scope), field('Level', f.level)),
       h('div', { class: 'grid2' }, field('Title (English)', f.te), field('หัวข้อ (ไทย)', f.tt)),
       h('div', { class: 'grid2' }, field('Message (English)', f.be), field('ข้อความ (ไทย)', f.bt)),
-      h('div', { class: 'f' }, h('label', { class: 'chk' }, f.pinned, 'Pin as banner on page'), h('label', { class: 'chk' }, f.active, 'Live')),
+      h('div', { class: 'f' }, h('label', { class: 'chk' }, f.pinned, 'Pin as banner on page'), h('label', { class: 'chk' }, f.active, 'Live'),
+        h('p', { class: 'hint' }, 'Only pinned notices appear as a banner at the top of pages. Un-pinned notices are listed on the Support Announcements page only.')),
+      warn, field('Preview (English)', prev),
       h('div', { class: 'row' }, h('button', { class: 'btn red', onclick: async () => {
         const body = { scope: f.scope.value, level: f.level.value, title_en: f.te.value, title_th: f.tt.value, body_en: f.be.value, body_th: f.bt.value, pinned: f.pinned.checked, active: f.active.checked };
         try { await api('/api/admin/notices' + (n.id ? '/' + n.id : ''), n.id ? 'PUT' : 'POST', body); go(scope === 'site' ? 'website' : 'support'); } catch (e) { msg(out, e.message); }
@@ -147,21 +261,21 @@ async function notices(scope, title, sub) {
     form.scrollIntoView({ behavior: 'smooth' });
   }
   render();
-  $main().replaceChildren(h('h1', {}, title), h('p', { class: 'sub' }, sub), h('div', { class: 'row', style: 'margin-bottom:16px' }, h('button', { class: 'btn red', onclick: () => edit() }, '+ New notice')), form, h('div', { class: 'card' }, list));
+  $main().replaceChildren(head(title, sub, 'Dashboard / Content'), h('div', { class: 'toolbar' }, h('button', { class: 'btn red', onclick: () => edit() }, h('i', { class: 'fa-solid fa-plus' }), 'New notice')), form, h('div', { class: 'card' }, list));
 }
 
 // ---- blog ----
 async function blogList() {
   const { posts } = await api('/api/admin/blog');
-  $main().replaceChildren(h('h1', {}, 'Blog'),
-    h('p', { class: 'sub' }, 'Each post gets a clean permalink: ', h('code', {}, '/blog/your-slug'), ' (English) and ', h('code', {}, '/th/blog/your-slug'), ' (Thai). Write a separate post per language using the same slug.'),
-    h('div', { class: 'row', style: 'margin-bottom:16px' }, h('button', { class: 'btn red', onclick: () => blogEdit() }, '+ New post')),
+  $main().replaceChildren(head('Blog', null, 'Dashboard / Content'),
+    h('p', { class: 'sub', style: 'margin:-16px 0 20px' }, 'Each post gets a clean permalink: ', h('code', {}, '/blog/your-slug'), ' (English) and ', h('code', {}, '/th/blog/your-slug'), ' (Thai). Write a separate post per language using the same slug.'),
+    h('div', { class: 'toolbar' }, h('button', { class: 'btn red', onclick: () => blogEdit() }, h('i', { class: 'fa-solid fa-plus' }), 'New post')),
     h('div', { class: 'card' }, posts.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Title', 'Link', 'Status', 'Updated', ''].map(x => h('th', {}, x)))),
       h('tbody', {}, posts.map(p => h('tr', {}, h('td', {}, p.title, h('div', { class: 'muted' }, p.author)),
         h('td', {}, h('code', {}, (p.lang === 'th' ? '/th/blog/' : '/blog/') + p.slug)),
         h('td', {}, h('span', { class: 'tag ' + (p.status === 'published' ? 'ok' : 'warn') }, p.status)),
         h('td', { class: 'muted' }, p.updated_at),
-        h('td', {}, h('button', { class: 'btn sm', onclick: () => blogEdit(p.id) }, 'Edit')))))) : h('p', { class: 'muted' }, 'No posts yet.')));
+        h('td', {}, h('button', { class: 'btn sm', onclick: () => blogEdit(p.id) }, 'Edit')))))) : empty('fa-pen-nib', 'No posts yet.')));
 }
 async function blogEdit(id) {
   const p = id ? await api('/api/admin/blog/' + id) : { slug: '', lang: 'en', title: '', excerpt: '', cover_url: '', body_md: '', status: 'draft' };
@@ -175,7 +289,7 @@ async function blogEdit(id) {
   const preview = h('code', {}); const upd = () => preview.textContent = (f.lang.value === 'th' ? '/th/blog/' : '/blog/') + (f.slug.value || 'your-slug');
   f.slug.addEventListener('input', upd); f.lang.addEventListener('change', upd); upd();
   const out = h('div', { class: 'msg' });
-  $main().replaceChildren(h('h1', {}, id ? 'Edit post' : 'New post'),
+  $main().replaceChildren(head(id ? 'Edit post' : 'New post', null, 'Dashboard / Blog'),
     h('div', { class: 'card' },
       field('Title', f.title), h('div', { class: 'grid2' }, field('Language', f.lang), field('Status', f.status)),
       field('Slug (lowercase letters, numbers, hyphens)', f.slug), h('p', { class: 'muted', style: 'margin:-6px 0 14px' }, 'Permalink: ', preview),
@@ -183,7 +297,7 @@ async function blogEdit(id) {
       field('Body — Markdown (# headings, **bold**, lists, > quotes, ``` code ```, [text](https://…), ![alt](https://…))', f.body),
       h('div', { class: 'row' }, h('button', { class: 'btn red', onclick: async () => {
         const body = { title: f.title.value, slug: f.slug.value, lang: f.lang.value, status: f.status.value, excerpt: f.excerpt.value, cover_url: f.cover.value, body_md: f.body.value };
-        try { const r = await api('/api/admin/blog' + (id ? '/' + id : ''), id ? 'PUT' : 'POST', body); if (!id) return blogEdit(r.id); msg(out, 'Saved ✓', true); } catch (e) { msg(out, e.message); }
+        try { const r = await api('/api/admin/blog' + (id ? '/' + id : ''), id ? 'PUT' : 'POST', body); if (!id) return blogEdit(r.id); toast('Post saved'); } catch (e) { msg(out, e.message); }
       } }, 'Save'), h('button', { class: 'btn', onclick: () => go('blog') }, 'Back to list'),
         id ? h('button', { class: 'btn danger', onclick: async () => { if (!confirm('Delete this post permanently?')) return; try { await api('/api/admin/blog/' + id, 'DELETE'); go('blog'); } catch (e) { msg(out, e.message); } } }, 'Delete') : null), out));
 }
@@ -194,27 +308,27 @@ async function interviews() {
   const name = h('input', { placeholder: 'Candidate name' }), email = h('input', { type: 'email', placeholder: 'Candidate email (optional, for confirmation)' }), out = h('div', { class: 'msg' });
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((l, i) => ({ l, i, el: h('input', { type: 'checkbox', checked: c.days.includes(i) }) }));
   const slots = h('input', { value: c.slots.join(', ') }), ahead = h('input', { type: 'number', min: 1, max: 90, value: c.daysAhead }), lead = h('input', { type: 'number', min: 0, max: 30, value: c.minLeadDays }), meet = h('input', { value: c.meetingLink, placeholder: 'https://meet…' }), out2 = h('div', { class: 'msg' });
-  $main().replaceChildren(h('h1', {}, 'Interviews'), h('p', { class: 'sub' }, 'Create a booking link for a shortlisted candidate and paste it into the “Initial Screening Passed” email in Dispatch.'),
+  $main().replaceChildren(head('Interviews', 'Create a booking link for a shortlisted candidate and paste it into the “Initial Screening Passed” email in Dispatch.', 'Dashboard / People'),
     h('div', { class: 'card' }, h('h3', {}, 'New invite'), h('div', { class: 'grid2' }, field('Name', name), field('Email', email)),
       h('button', { class: 'btn red', onclick: async () => { try { const r = await api('/api/admin/interviews', 'POST', { name: name.value, email: email.value }); msg(out, 'Booking link: ' + r.link, true); setTimeout(() => go('interviews'), 4000); } catch (e) { msg(out, e.message); } } }, 'Create booking link'), out),
     h('div', { class: 'card' }, h('h3', {}, 'Invites'), d.invites.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Candidate', 'Link', 'Booked', ''].map(x => h('th', {}, x)))),
       h('tbody', {}, d.invites.map(i => h('tr', {}, h('td', {}, i.name, h('div', { class: 'muted' }, i.email)), h('td', {}, h('code', {}, d.baseUrl + i.code)),
         h('td', {}, i.booked_date ? h('span', { class: 'tag ok' }, i.booked_date + ' ' + i.booked_time) : h('span', { class: 'tag' }, 'not yet')),
-        h('td', {}, h('button', { class: 'btn sm danger', onclick: async () => { if (confirm('Delete this invite' + (i.booked_date ? ' and free its slot' : '') + '?')) { await api('/api/admin/interviews/' + i.code, 'DELETE'); go('interviews'); } } }, 'Delete')))))) : h('p', { class: 'muted' }, 'No invites yet.')),
+        h('td', {}, h('button', { class: 'btn sm danger', onclick: async () => { if (confirm('Delete this invite' + (i.booked_date ? ' and free its slot' : '') + '?')) { await api('/api/admin/interviews/' + i.code, 'DELETE'); go('interviews'); } } }, 'Delete')))))) : empty('fa-calendar-check', 'No invites yet.')),
     h('div', { class: 'card' }, h('h3', {}, 'Availability (Thailand time, GMT+7)'),
       h('div', { class: 'f' }, h('label', {}, 'Weekdays'), days.map(x => h('label', { class: 'chk' }, x.el, x.l))),
       field('Start times, comma separated (24h, each session is 1.5 hours)', slots),
       h('div', { class: 'grid2' }, field('Bookable days ahead', ahead), field('Minimum notice (days)', lead)),
       field('Meeting link included in the confirmation email (https)', meet),
-      h('button', { class: 'btn red', onclick: async () => { try { await api('/api/admin/interviews/config', 'PUT', { days: days.filter(x => x.el.checked).map(x => x.i), slots: slots.value.split(',').map(s => s.trim()), daysAhead: ahead.value, minLeadDays: lead.value, meetingLink: meet.value }); msg(out2, 'Saved ✓', true); } catch (e) { msg(out2, e.message); } } }, 'Save availability'), out2));
+      h('button', { class: 'btn red', onclick: async () => { try { await api('/api/admin/interviews/config', 'PUT', { days: days.filter(x => x.el.checked).map(x => x.i), slots: slots.value.split(',').map(s => s.trim()), daysAhead: ahead.value, minLeadDays: lead.value, meetingLink: meet.value }); toast('Availability saved'); } catch (e) { msg(out2, e.message); } } }, 'Save availability'), out2));
 }
 
 // ---- podcaster applications ----
 async function podcaster() {
   const { submissions } = await api('/api/admin/podcaster');
-  $main().replaceChildren(h('h1', {}, 'Podcaster applications'), h('p', { class: 'sub' }, 'Submitted from stnetradio.com/podcaster/form'),
+  $main().replaceChildren(head('Podcaster applications', 'Submitted from stnetradio.com/podcaster/form', 'Dashboard / People'),
     h('div', { class: 'card' }, submissions.length ? submissions.map(s => h('details', { style: 'margin-bottom:10px' }, h('summary', {}, s.id + ' — ' + s.name + ' · ' + s.email + ' · ' + s.created_at),
-      h('table', {}, h('tbody', {}, Object.entries(s.data).map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', {}, v))))))) : h('p', { class: 'muted' }, 'No applications yet.')));
+      h('table', {}, h('tbody', {}, Object.entries(s.data).map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', {}, v))))))) : empty('fa-microphone', 'No applications yet.')));
 }
 
 // ---- roles (administrator only) ----
@@ -222,14 +336,14 @@ async function roles() {
   const d = await api('/api/admin/roles');
   const email = h('input', { type: 'email', placeholder: 'name@stnetradio.com' }); const boxes = d.available.map(r => ({ r, el: h('input', { type: 'checkbox' }) })); const out = h('div', { class: 'msg' });
   const save = async (em, rs) => { try { await api('/api/admin/roles', 'PUT', { email: em, roles: rs }); go('roles'); } catch (e) { msg(out, e.message); } };
-  $main().replaceChildren(h('h1', {}, 'Roles'), h('p', { class: 'sub' }, 'Only ' + d.superAdmin + ' can assign roles. Remove every role to revoke access.'),
+  $main().replaceChildren(head('Roles', 'Only ' + d.superAdmin + ' can assign roles. Remove every role to revoke access.', 'Dashboard / Admin'),
     h('div', { class: 'card' }, h('h3', {}, 'Assign roles'), field('Staff email (must match their STNET ID email)', email),
       h('div', { class: 'f' }, boxes.map(b => h('label', { class: 'chk' }, b.el, h('span', {}, b.r + ' — ' + d.labels[b.r])))),
       h('button', { class: 'btn red', onclick: () => save(email.value, boxes.filter(b => b.el.checked).map(b => b.r)) }, 'Save'), out),
     h('div', { class: 'card' }, h('h3', {}, 'Current assignments'), d.users.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Email', 'Roles', 'Updated', ''].map(x => h('th', {}, x)))),
       h('tbody', {}, d.users.map(u => h('tr', {}, h('td', {}, u.email), h('td', {}, u.roles.map(r => h('span', { class: 'tag' }, r))), h('td', { class: 'muted' }, u.updated_at + (u.updated_by ? ' by ' + u.updated_by : '')),
         h('td', {}, h('button', { class: 'btn sm', onclick: () => { email.value = u.email; boxes.forEach(b => b.el.checked = u.roles.includes(b.r)); scrollTo({ top: 0, behavior: 'smooth' }); } }, 'Edit'), ' ',
-          h('button', { class: 'btn sm danger', onclick: () => confirm('Revoke all roles for ' + u.email + '?') && save(u.email, []) }, 'Revoke')))))) : h('p', { class: 'muted' }, 'Nobody has been assigned a role yet.')));
+          h('button', { class: 'btn sm danger', onclick: () => confirm('Revoke all roles for ' + u.email + '?') && save(u.email, []) }, 'Revoke')))))) : empty('fa-user-shield', 'Nobody has been assigned a role yet.')));
 }
 
 // ---- boot ----
@@ -245,9 +359,22 @@ window.onload = async () => {
     gate.replaceChildren(h('h1', {}, 'No access yet'), h('p', {}, 'Your account (' + me.email + ') has no dashboard roles. Ask admin@stnetradio.com to assign one.'), h('a', { class: 'btn', href: '/' }, 'Back to Portal')); return;
   }
   gate.classList.add('hide'); document.getElementById('app').classList.remove('hide');
-  document.getElementById('who').textContent = me.email;
-  const side = document.getElementById('side');
-  SECTIONS.filter(s => s.show()).forEach(s => side.append(h('button', { 'data-id': s.id, onclick: () => go(s.id) }, h('i', { class: 'fa-solid ' + s.icon }), s.label)));
+  const user = await auth0Client.getUser().catch(() => null);
+  const shown = (user && (user.name || user.nickname)) || me.name || me.email;
+  document.getElementById('who').textContent = shown;
+  document.getElementById('dd-name').textContent = shown; document.getElementById('dd-email').textContent = me.email;
+  if (user && user.picture) document.getElementById('nav-pic').src = user.picture;
+  const dd = document.getElementById('profile-dropdown'), pb = document.getElementById('profile-btn');
+  pb.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); pb.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', () => { dd.classList.remove('open'); pb.setAttribute('aria-expanded', 'false'); });
+  document.getElementById('logout-btn').addEventListener('click', () => auth0Client.logout({ logoutParams: { returnTo: location.origin } }));
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('open'));
+  const side = document.getElementById('side'), pills = document.getElementById('pills'); let lastGroup = '';
+  SECTIONS.filter(s => s.show()).forEach(s => {
+    if (s.group !== lastGroup) { side.append(h('h4', {}, s.group)); lastGroup = s.group; }
+    side.append(h('button', { 'data-id': s.id, onclick: () => go(s.id) }, h('i', { class: 'fa-solid ' + s.icon }), s.label));
+    pills.append(h('button', { 'data-id': s.id, onclick: () => go(s.id) }, h('i', { class: 'fa-solid ' + s.icon }), s.label));
+  });
   go(location.hash.slice(1) || 'overview');
 };
 </script>
