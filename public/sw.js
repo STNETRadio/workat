@@ -1,10 +1,11 @@
-const CACHE_NAME = 'stnet-id-cache-v1';
+const CACHE_NAME = 'stnet-id-cache-v2';
 const ASSETS = [
   '/',
   '/index.html',
   '/logout.html',
   '/forcelogout.html',
   '/profile.html',
+  '/dashboard/',
   '/english-test.html',
   '/404.html',
   '/CSS/brand.css',
@@ -53,6 +54,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Only handle GET requests and local requests
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+
+  // Never cache API responses (authenticated, per-user data)
+  if (new URL(event.request.url).pathname.startsWith('/api/')) {
     return;
   }
 

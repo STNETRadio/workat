@@ -656,7 +656,15 @@
   </div>
 
   <script>
-    const GAS_PROFILE_API = "https://script.google.com/macros/s/AKfycbyHJObG6JjRlRgA9ILS2yvQX8vLeTWgdpm1UGR57vhMQhjCfeDndeywFoZKe8Ls5DQ_/exec";
+    async function api(path, body) {
+      const claims = await auth0Client.getIdTokenClaims();
+      const res = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + claims.__raw },
+        body: JSON.stringify(body || {})
+      });
+      return res.json();
+    }
     const AUTH0_DOMAIN = "auth.stnetradio.com";
     const AUTH0_CLIENT_ID = "U4t6BLF2INrgwJbNTRXMpYitLD1SjTCW";
     
@@ -703,11 +711,7 @@
       msg.textContent = "";
 
       try {
-        const response = await fetch(GAS_PROFILE_API, {
-          method: 'POST',
-          body: JSON.stringify({ userId: currentUser.sub, name: newName, pictureUrl: newPicture })
-        });
-        const result = await response.json();
+        const result = await api('/api/profile', { name: newName, pictureUrl: newPicture });
         
         if (result.status === "success") {
           msg.style.color = "#22c55e";
@@ -737,11 +741,7 @@
       btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
 
       try {
-        const response = await fetch(GAS_PROFILE_API, {
-          method: 'POST',
-          body: JSON.stringify({ action: "clear_passkeys", userId: currentUser.sub })
-        });
-        const result = await response.json();
+        const result = await api('/api/profile/passkeys/clear');
         
         if (result.status === "success") {
           alert(result.deletedCount > 0
