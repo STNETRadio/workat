@@ -4,7 +4,10 @@
   "name": "workat",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  "routes": [{ "pattern": "workat.stnetradio.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "workat.stnetradio.com", "custom_domain": true },
+    { "pattern": "api.stnetradio.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
@@ -20,7 +23,8 @@
     "SUPER_ADMIN_EMAIL": "admin@stnetradio.com",
     "ALLOWED_ORIGINS": "https://stnetradio.com,https://www.stnetradio.com",
     "TEMPLATE_ORIGIN": "https://stnetradio.com",
-    "PUBLIC_BASE_URL": "https://workat.stnetradio.com"
+    "PUBLIC_BASE_URL": "https://workat.stnetradio.com",
+    "API_HOST": "api.stnetradio.com"
   }
   // Secrets (set with `wrangler secret put <NAME>`):
   //   AUTH0_MGMT_CLIENT_ID / AUTH0_MGMT_CLIENT_SECRET  - Auth0 M2M app with users + authentication-methods scopes

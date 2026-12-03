@@ -13,6 +13,10 @@ export default {
       if (req.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
       }
+      // api.stnetradio.com serves the API only; the staff portal pages live on workat.stnetradio.com.
+      if (env.API_HOST && url.hostname === env.API_HOST && !url.pathname.startsWith('/api/')) {
+        return json({ status: 'error', message: 'Not found' }, 404);
+      }
       if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
       const res = await route(req, env, url);
       // CORS only for the public, unauthenticated endpoints the main website needs.
