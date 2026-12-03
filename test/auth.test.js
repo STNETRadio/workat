@@ -16,6 +16,7 @@ function token(claims, { alg = 'RS256', kid = 'k1', key = privateKey } = {}) {
 
 const roleRows = { 'editor@stnetradio.com': ['blog'] };
 const env = {
+  API_HOST: 'api.test',
   AUTH0_DOMAIN: 'auth.test', AUTH0_CLIENT_ID: 'client123', SUPER_ADMIN_EMAIL: 'admin@stnetradio.com', ALLOWED_ORIGINS: 'https://stnetradio.com',
   DB: { prepare(sql) {
     const mk = (a) => ({
@@ -66,4 +67,9 @@ test('a signed-in user without any role gets nothing', async () => {
 
 test('unverified email is refused', async () => {
   assert.equal((await call('/api/me', token({ email: 'admin@stnetradio.com', email_verified: false }))).status, 403);
+});
+
+test('api host serves the API only, never the portal pages', async () => {
+  const r = await worker.fetch(new Request('https://api.test/dashboard/'), { ...env, ASSETS: { fetch: async () => new Response('page') } });
+  assert.equal(r.status, 404);
 });

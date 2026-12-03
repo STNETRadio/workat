@@ -38,6 +38,8 @@ Every API call carries the caller's Auth0 ID token; the Worker verifies the sign
 
 ## API (all under `/api`)
 
+Served on both `workat.stnetradio.com` (used by the portal pages) and `api.stnetradio.com` (used by the public website, API only — non-`/api` paths return 404 there).
+
 Public (CORS-enabled for stnetradio.com): `GET public/site-config`, `GET public/blog?lang=`, `GET public/blog/:slug?lang=`, `POST public/podcaster/submit`.
 Candidate: `GET|POST /api/interview` (invite-code protected).
 Signed-in: `GET me`, `POST profile`, `POST profile/passkeys/clear`, `POST email/send` (hr), `admin/*` (by role).
