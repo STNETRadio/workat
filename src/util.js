@@ -11,6 +11,14 @@ export function corsHeaders(req, env) {
   return {};
 }
 
+// Two-letter country of the connecting IP, as resolved by Cloudflare (server-side
+// IP geolocation; the device's own location services are never consulted).
+// Returns null when unknown ("XX") or Tor ("T1") or malformed.
+export function geoCountry(req) {
+  const c = String((req.cf && req.cf.country) || req.headers.get('CF-IPCountry') || '').toUpperCase();
+  return /^[A-Z]{2}$/.test(c) && c !== 'XX' && c !== 'T1' ? c : null;
+}
+
 export function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
     status,

@@ -1,4 +1,4 @@
-import { HttpError, json, readJson, corsHeaders, str, isEmail } from './util.js';
+import { HttpError, json, readJson, corsHeaders, geoCountry, str, isEmail } from './util.js';
 import { getUser, requireRole, requireSuper, ROLES, ROLE_LABELS } from './auth.js';
 import { handleSend } from './mail.js';
 import * as iv from './interview.js';
@@ -40,6 +40,10 @@ async function route(req, env, url) {
   // ---------------- Public ----------------
   if (p === '/api/public/site-config' && m === 'GET') {
     return json(await content.publicSiteConfig(env), 200, { 'cache-control': 'public, max-age=60' });
+  }
+  // Visitor's country (server-side IP geolocation) so the website can suggest a language. Never cached.
+  if (p === '/api/public/geo' && m === 'GET') {
+    return json({ country: geoCountry(req) }, 200, { 'cache-control': 'private, no-store' });
   }
   if (p === '/api/public/blog' && m === 'GET') {
     return json(await content.publicBlogList(env, url.searchParams.get('lang')), 200, { 'cache-control': 'public, max-age=60' });
